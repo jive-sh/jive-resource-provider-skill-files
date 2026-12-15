@@ -34,19 +34,21 @@ const answers = {
 
 type Operations = Library["operations"];
 
-/** A step's declared resource name and the id of the library bound to it. */
-export function skillFilesClient({ resource, id }: { readonly resource: string; readonly id: string }) {
+/** The organization resolves the declared resource name to a library. */
+export function skillFilesClient({ resource }: { readonly resource: string }) {
   const call = <Name extends keyof Operations, S extends Schema.Top>(name: Name, args: OperationArgs<Operations[Name]>, schema: S) =>
     Effect.gen(function* () {
       const resources = yield* Resources.Resources;
-      const answer = yield* resources.call({ resource, module: "libraries" satisfies Library["module"], function: name, args: { ...args, id } });
+      const answer = yield* resources.call({ resource, module: "libraries" satisfies Library["module"], function: name, args });
       return yield* Schema.decodeUnknownEffect(Schema.Union([schema, Refused]))(answer);
     });
 
   return {
     listSkills: () => call("listSkills", {}, answers.listSkills),
-    listFiles: (args: OperationArgs<Operations["listFiles"]> = {}) => call("listFiles", args, answers.listFiles),
-    readFile: (args: OperationArgs<Operations["readFile"]>) => call("readFile", args, answers.readFile),
-    writeFile: (args: OperationArgs<Operations["writeFile"]>) => call("writeFile", args, answers.writeFile),
+    listFiles: ({ cursor }: OperationArgs<Operations["listFiles"]> = {}) =>
+      call("listFiles", cursor === undefined ? {} : { cursor }, answers.listFiles),
+    readFile: ({ path }: OperationArgs<Operations["readFile"]>) => call("readFile", { path }, answers.readFile),
+    writeFile: ({ path, text, ifHash }: OperationArgs<Operations["writeFile"]>) =>
+      call("writeFile", { path, text, ifHash }, answers.writeFile),
   };
 }

@@ -22,6 +22,11 @@ conditionally. The outside system manages its libraries, so a connector refuses 
 
 ## Workflow steps
 
+Install `@jive-sh/workflow-platform` `^2.2.0` to use the workflow client.
+
+Declare `skills` in the workflow's `resources` and give the step access to it and the platform's
+`Resources.Resources` service. The organization resolves `skills` to the bound library.
+
 ```ts
 import { Resources } from "@jive-sh/workflow-platform";
 import { skillFilesClient } from "jive-abstract-resource-provider-skill-files/client/index.ts";
@@ -29,11 +34,10 @@ import { skillFilesClient } from "jive-abstract-resource-provider-skill-files/cl
 const resources = {
   skills: { provider: "skill-files", type: "library", permissions: ["read", "write"] },
 };
-// The step declares access: { services: [Resources.Resources], resources: ["skills"] }.
-const skills = skillFilesClient({ resource: "skills", id: "synced" });
-```
+const access = { services: [Resources.Resources], resources: ["skills"] };
 
-Use the library id configured in the binding. The skill-sync connector exposes its library as `synced`.
+const skills = skillFilesClient({ resource: "skills" });
+```
 
 | Method | Result |
 | --- | --- |
