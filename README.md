@@ -42,10 +42,12 @@ const skills = skillFilesClient({ resource: "skills" });
 
 | Method | Result |
 | --- | --- |
-| `listSkills()` | Synced skill names, file counts, and latest edit time and author. |
-| `listFiles({ cursor })` | Live file paths and SHA-256 hashes. Omit the cursor on the first call. Continue until `nextCursor` is null, even if a page has no files. |
+| `listSkills()` | Synced skill names and file counts, with the time and author of the latest edit in `lastEditedAt` and `lastEditedBy`. |
+| `listFiles({ cursor })` | Live file paths and SHA-256 hashes. Pass `Option.none()` on the first call. Continue until `nextPageCursor` is none, even if a page has no files. |
 | `readFile({ path })` | Current UTF-8 text and its SHA-256 hash, or `missing`. Paths are relative to the library, such as `jive/SKILL.md`. |
-| `writeFile({ path, text, ifHash })` | `written` with the new hash, or `conflict` with the current hash. Use the hash the edit was built on, or null to require the path to be absent. |
+| `writeFile({ path, text, ifHash })` | `written` with the new hash, or `conflict` with the current one in `existingHash`. Use the hash the edit was built on, or `Option.none()` to require the path to be absent. |
+
+What may be absent is an Effect `Option` in both directions, where a connector takes and answers null or leaves the field out.
 
 Every call can return `refused` with a reason. A write is atomic for one file. To append history after a conflict, read
 the new version and rebuild the edit before retrying. Large files and binary content need another transport.

@@ -1,5 +1,6 @@
 import { v } from "convex/values";
-import { defineResourceProvider, defineResourceType, segmentedId, type ProviderComponentApi } from "jive-abstract-resource-provider";
+import { Option } from "effect";
+import { defineResourceProvider, defineResourceType, OPERATION_DEFAULTS, segmentedId, type ComponentName, type ProviderComponentApi } from "jive-abstract-resource-provider";
 
 const libraryId = segmentedId({
   parts: [{ name: "library", allowed: /^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/ }],
@@ -21,13 +22,14 @@ export const skillFiles = defineResourceProvider({
       changes: v.object({}),
       parent: v.object({}),
       id: libraryId,
-      createdIn: { id: libraryId, read: () => null, write: (spec) => spec },
-      listedIn: { id: null, read: () => "everything", write: (parent) => parent },
-      idAfter: () => "unchanged",
+      createdIn: { id: libraryId, readId: () => Option.none(), write: (spec) => spec },
+      listedIn: "everything",
+      idAfterChanges: () => "unchanged",
       permissions: ["read", "write"],
       requires: { create: "write", get: "read", list: "read", update: "write", remove: "write" },
       operations: {
         listSkills: {
+          ...OPERATION_DEFAULTS,
           args: {},
           returns: v.object({
             status: v.literal("listed"),
@@ -36,6 +38,7 @@ export const skillFiles = defineResourceProvider({
           requires: "read",
         },
         listFiles: {
+          ...OPERATION_DEFAULTS,
           args: { cursor: v.optional(v.string()) },
           returns: v.object({
             status: v.literal("listed"),
@@ -45,6 +48,7 @@ export const skillFiles = defineResourceProvider({
           requires: "read",
         },
         readFile: {
+          ...OPERATION_DEFAULTS,
           args: { path: v.string() },
           returns: v.union(
             v.object({ status: v.literal("found"), hash: v.string(), text: v.string() }),
@@ -53,6 +57,7 @@ export const skillFiles = defineResourceProvider({
           requires: "read",
         },
         writeFile: {
+          ...OPERATION_DEFAULTS,
           args: { path: v.string(), text: v.string(), ifHash: hashOrNull },
           returns: v.union(
             v.object({ status: v.literal("written"), hash: v.string() }),
@@ -65,4 +70,4 @@ export const skillFiles = defineResourceProvider({
   },
 });
 
-export type SkillFilesComponentApi<Name extends string | undefined = string | undefined> = ProviderComponentApi<typeof skillFiles, Name>;
+export type SkillFilesComponentApi<Name extends ComponentName = ComponentName> = ProviderComponentApi<typeof skillFiles, Name>;
