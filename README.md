@@ -1,4 +1,4 @@
-# jive-abstract-resource-provider-skill-files
+# jive-resource-provider-skill-files
 
 The Jive resource provider for skill files: libraries of synced skills and the current versions of their files. It
 defines what every skill library looks like to Jive: its resource type, the permissions a grant can give on it, and the
@@ -6,9 +6,10 @@ functions a connector exposes for it. A connector for a real system, such as `ji
 it, so a workflow step reads and edits skills the same way wherever they are kept, and the Jive app shows the same name
 for skill libraries on every skill files connector's page. It also ships a typed client a workflow step calls.
 
-This package is a library with no sign-in and no CLI. Signing in, the gate that checks every call, and the
-`jive-connector` CLI that builds a connector belong to
-[jive-abstract-connector](https://github.com/jive-sh/jive-abstract-connector), which defines `defineProvider` and
+This package extends [`jive-abstract-resource-provider`](https://www.npmjs.com/package/jive-abstract-resource-provider),
+which defines `defineResourceProvider` and builds and validates resource provider contracts with the
+`jive-resource-provider` CLI. Signing in, the gate that checks every call, and the `jive-connector` CLI that builds a
+connector belong to [jive-abstract-connector](https://github.com/jive-sh/jive-abstract-connector), which defines
 `defineConnector`.
 
 ## Resource types
@@ -29,7 +30,7 @@ Declare `skills` in the workflow's `resources` and give the step access to it an
 
 ```ts
 import { Resources } from "@jive-sh/workflow-platform";
-import { skillFilesClient } from "jive-abstract-resource-provider-skill-files/client/index.ts";
+import { skillFilesClient } from "jive-resource-provider-skill-files/client/index.ts";
 
 const resources = {
   skills: { provider: "skill-files", type: "library", permissions: ["read", "write"] },
@@ -55,7 +56,7 @@ A connector lists this provider with every other provider its account offers, un
 
 ```ts
 import { defineConnector } from "jive-abstract-connector";
-import { skillFiles } from "jive-abstract-resource-provider-skill-files";
+import { skillFiles } from "jive-resource-provider-skill-files";
 
 export const connector = defineConnector({ providers: [skillFiles], system });
 ```

@@ -1,5 +1,5 @@
 import { v } from "convex/values";
-import { defineProvider, defineResourceType, segmentedId, type ProviderComponentApi } from "jive-abstract-connector";
+import { defineResourceProvider, defineResourceType, segmentedId, type ProviderComponentApi } from "jive-abstract-resource-provider";
 
 const libraryId = segmentedId({
   parts: [{ name: "library", allowed: /^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/ }],
@@ -9,7 +9,7 @@ const libraryId = segmentedId({
 const hashOrNull = v.union(v.string(), v.null());
 
 /** A library holds synced skills and the current versions of their files. */
-export const skillFiles = defineProvider({
+export const skillFiles = defineResourceProvider({
   kind: "skill-files",
   resourceTypes: {
     library: defineResourceType({

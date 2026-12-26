@@ -1,6 +1,6 @@
 import { Resources } from "@jive-sh/workflow-platform";
 import { Effect, Schema } from "effect";
-import type { OperationArgs } from "jive-abstract-connector";
+import type { OperationArgs } from "jive-abstract-resource-provider";
 import type { skillFiles } from "../src/provider";
 
 type Library = typeof skillFiles.resourceTypes.library;
