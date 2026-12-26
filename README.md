@@ -2,9 +2,9 @@
 
 The Jive resource provider for skill files: libraries of synced skills and the current versions of their files. It
 defines what every skill library looks like to Jive: its resource type, the permissions a grant can give on it, and the
-functions a connector exposes for it. A connector for a real system, such as `jive-connector-skill-sync`, implements
-it, so a workflow step reads and edits skills the same way wherever they are kept, and the Jive app shows the same name
-for skill libraries on every skill files connector's page. It also ships a typed client a workflow step calls.
+functions a connector exposes for it. A connector for a real system implements it, so a workflow step reads and edits
+skills the same way wherever they are kept, and the Jive app shows the same name for skill libraries on every skill
+files connector's page. It also ships a typed client a workflow step calls.
 
 This package extends [`jive-abstract-resource-provider`](https://www.npmjs.com/package/jive-abstract-resource-provider),
 which defines `defineResourceProvider` and builds and validates resource provider contracts with the

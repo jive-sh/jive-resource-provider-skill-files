@@ -3,7 +3,7 @@
   "license": "MIT",
   "name": "jive-resource-provider-skill-files",
   "description": "The Jive resource provider for skill files: libraries of synced skills and their files. It declares each resource type with its validators, permissions and functions, and jive-connector-<system> packages implement it.",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "type": "module",
   "scripts": {
     "jive:cicd:get-config": "jive-resource-provider cicd get-config",
