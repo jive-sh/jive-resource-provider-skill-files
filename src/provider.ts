@@ -1,6 +1,13 @@
 import { v } from "convex/values";
 import { Option } from "effect";
-import { defineResourceProvider, defineResourceType, OPERATION_DEFAULTS, segmentedId, type ComponentName, type ProviderComponentApi } from "jive-abstract-resource-provider";
+import {
+  defineResourceProvider,
+  defineResourceType,
+  OPERATION_DEFAULTS,
+  segmentedId,
+  type ComponentName,
+  type ProviderComponentApi,
+} from "jive-abstract-resource-provider";
 
 const libraryId = segmentedId({
   parts: [{ name: "library", allowed: /^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/ }],
@@ -33,7 +40,9 @@ export const skillFiles = defineResourceProvider({
           args: {},
           returns: v.object({
             status: v.literal("listed"),
-            skills: v.array(v.object({ name: v.string(), files: v.number(), editedAt: v.union(v.number(), v.null()), editedBy: v.union(v.string(), v.null()) })),
+            skills: v.array(
+              v.object({ name: v.string(), files: v.number(), editedAt: v.union(v.number(), v.null()), editedBy: v.union(v.string(), v.null()) }),
+            ),
           }),
           requires: "read",
         },
@@ -50,19 +59,13 @@ export const skillFiles = defineResourceProvider({
         readFile: {
           ...OPERATION_DEFAULTS,
           args: { path: v.string() },
-          returns: v.union(
-            v.object({ status: v.literal("found"), hash: v.string(), text: v.string() }),
-            v.object({ status: v.literal("missing") }),
-          ),
+          returns: v.union(v.object({ status: v.literal("found"), hash: v.string(), text: v.string() }), v.object({ status: v.literal("missing") })),
           requires: "read",
         },
         writeFile: {
           ...OPERATION_DEFAULTS,
           args: { path: v.string(), text: v.string(), ifHash: hashOrNull },
-          returns: v.union(
-            v.object({ status: v.literal("written"), hash: v.string() }),
-            v.object({ status: v.literal("conflict"), currentHash: hashOrNull }),
-          ),
+          returns: v.union(v.object({ status: v.literal("written"), hash: v.string() }), v.object({ status: v.literal("conflict"), currentHash: hashOrNull })),
           requires: "write",
         },
       },

@@ -104,9 +104,7 @@ test("writes over the version an edit was built on, and learns that the file is 
   const ifHash = "b".repeat(64);
   const writing = skillFilesClient({ resource: "skills" }).writeFile({ path: "jive/SKILL.md", text: "new", ifHash: Option.some(ifHash) });
   expect(await Effect.runPromise(Effect.provideService(writing, Resources.Resources, { call }))).toEqual({ status: "conflict", existingHash: Option.none() });
-  expect(requests).toStrictEqual([
-    { resource: "skills", module: "libraries", function: "writeFile", args: { path: "jive/SKILL.md", text: "new", ifHash } },
-  ]);
+  expect(requests).toStrictEqual([{ resource: "skills", module: "libraries", function: "writeFile", args: { path: "jive/SKILL.md", text: "new", ifHash } }]);
 });
 
 test("passes on a refusal, and fails on an answer that says less than it should", async () => {
