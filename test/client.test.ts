@@ -1,7 +1,17 @@
 import { expect, test } from "bun:test";
 import { Resources } from "@jive-sh/workflow-platform";
-import { Effect, Option, Result, Schema } from "effect";
+import { Resources as Platform2 } from "workflow-platform-2";
+import { Resources as Platform4 } from "workflow-platform-4";
+import { Effect, Option, Record, Result, Schema } from "effect";
 import { skillFilesClient } from "../client";
+
+/** Each older platform the client runs on. `bun run test:platform-2` names one in PLATFORM, and its tsconfig puts that one in the newest one's place. */
+const older: Readonly<Record<string, object>> = { "2": Platform2.Resources, "4": Platform4.Resources };
+
+test("runs on the platform it says it does", () => {
+  const maybeOlder = Option.flatMap(Option.fromUndefinedOr(Bun.env["PLATFORM"]), (version) => Record.get(older, version));
+  expect(Object.values(older).filter((each) => each === Resources.Resources)).toEqual(Option.toArray(maybeOlder));
+});
 
 type Call = Resources.IResources["call"];
 type Request = Parameters<Call>[0];

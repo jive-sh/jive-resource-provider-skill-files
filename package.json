@@ -3,17 +3,19 @@
   "license": "MIT",
   "name": "jive-resource-provider-skill-files",
   "description": "The Jive resource provider for skill files: libraries of synced skills and their files. It declares each resource type with its validators, permissions and functions, and jive-connector-<system> packages implement it.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "type": "module",
   "scripts": {
     "jive:cicd:get-config": "jive-resource-provider cicd get-config",
     "jive:cicd:build": "jive-resource-provider cicd build",
-    "jive:cicd:audit": "jive-resource-provider cicd audit",
+    "jive:cicd:audit": "jive-resource-provider cicd audit && bun run test:platform-2 && bun run test:platform-4",
     "jive:cicd:deploy:plan": "jive-resource-provider cicd deploy-plan",
     "jive:cicd:upload-artifacts": "jive-resource-provider cicd upload-artifacts",
     "jive:cicd:deploy": "jive-resource-provider cicd deploy",
     "validate": "jive-resource-provider validate",
-    "dev": "jive-resource-provider dev"
+    "dev": "jive-resource-provider dev",
+    "test:platform-2": "tsc --noEmit -p tsconfig.platform-2.json && PLATFORM=2 bun test --tsconfig-override=tsconfig.platform-2.json test",
+    "test:platform-4": "tsc --noEmit -p tsconfig.platform-4.json && PLATFORM=4 bun test --tsconfig-override=tsconfig.platform-4.json test"
   },
   "publishConfig": {
     "access": "public",
@@ -23,7 +25,7 @@
     "jive-abstract-resource-provider": "0.3.1"
   },
   "peerDependencies": {
-    "@jive-sh/workflow-platform": "^2.2.0",
+    "@jive-sh/workflow-platform": "^2.2.0 || ^4.0.0 || ^5.0.0",
     "convex": "^1.48.0",
     "effect": "^4.0.0",
     "typescript": "^5.9.3"
@@ -34,11 +36,13 @@
     }
   },
   "devDependencies": {
-    "@jive-sh/workflow-platform": "2.2.0",
+    "@jive-sh/workflow-platform": "5.0.0",
     "@types/bun": "^1.4.4",
     "convex": "1.52.0",
     "effect": "4.2.2",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "workflow-platform-2": "npm:@jive-sh/workflow-platform@2.2.0",
+    "workflow-platform-4": "npm:@jive-sh/workflow-platform@4.0.0"
   },
   "jive": {
     "cicd": {

@@ -23,7 +23,7 @@ conditionally. The outside system manages its libraries, so a connector refuses 
 
 ## Workflow steps
 
-Install `@jive-sh/workflow-platform` `^2.2.0` to use the workflow client.
+Install `@jive-sh/workflow-platform` `^2.2.0`, `^4.0.0` or `^5.0.0` to use the workflow client. The audit tests it on each.
 
 Declare `skills` in the workflow's `resources` and give the step access to it and the platform's
 `Resources.Resources` service. The organization resolves `skills` to the bound library.
