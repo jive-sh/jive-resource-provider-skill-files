@@ -11,7 +11,9 @@
       ],
       "matchDepNames": [
         "workflow-platform-2",
-        "workflow-platform-4"
+        "workflow-platform-4",
+        "workflow-platform-5",
+        "workflow-platform-7-2"
       ],
       "enabled": false
     }
