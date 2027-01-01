@@ -8,7 +8,7 @@
   "scripts": {
     "jive:cicd:build:plan": "jive-resource-provider cicd build-plan",
     "jive:cicd:build": "jive-resource-provider cicd build",
-    "jive:cicd:audit": "jive-resource-provider cicd audit && bun run test:no-platform && bun run test:platform-2 && bun run test:platform-4 && bun run test:platform-5 && bun run test:platform-7-2",
+    "jive:cicd:audit": "jive-resource-provider cicd audit && bun run test:no-platform && bun run test:platform-2 && bun run test:platform-4 && bun run test:platform-5 && bun run test:platform-7-2 && bun run test:platform-7-3",
     "jive:cicd:deploy:plan": "jive-resource-provider cicd deploy-plan",
     "jive:cicd:upload-artifacts": "jive-resource-provider cicd upload-artifacts",
     "jive:cicd:deploy": "jive-resource-provider cicd deploy",
@@ -18,7 +18,8 @@
     "test:platform-2": "tsc --noEmit -p tsconfig.platform-2.json && PLATFORM=2 bun test --tsconfig-override=tsconfig.platform-2.json test/client.test.ts",
     "test:platform-4": "tsc --noEmit -p tsconfig.platform-4.json && PLATFORM=4 bun test --tsconfig-override=tsconfig.platform-4.json test/client.test.ts",
     "test:platform-5": "tsc --noEmit -p tsconfig.platform-5.json && PLATFORM=5 bun test --tsconfig-override=tsconfig.platform-5.json test/client.test.ts",
-    "test:platform-7-2": "tsc --noEmit -p tsconfig.platform-7-2.json && PLATFORM=7.2 bun test --tsconfig-override=tsconfig.platform-7-2.json test"
+    "test:platform-7-2": "tsc --noEmit -p tsconfig.platform-7-2.json && PLATFORM=7.2 bun test --tsconfig-override=tsconfig.platform-7-2.json test",
+    "test:platform-7-3": "tsc --noEmit -p tsconfig.platform-7-3.json && PLATFORM=7.3 bun test --tsconfig-override=tsconfig.platform-7-3.json test"
   },
   "publishConfig": {
     "access": "public",
@@ -28,7 +29,7 @@
     "jive-abstract-resource-provider": "0.13.0"
   },
   "peerDependencies": {
-    "@jive-sh/workflow-platform": "^2.2.0 || ^4.0.0 || ^5.0.0 || ^7.2.0",
+    "@jive-sh/workflow-platform": "^2.2.0 || ^4.0.0 || ^5.0.0 || ^7.2.0 || ^8.0.0",
     "convex": "^1.48.0",
     "effect": "^4.0.0",
     "typescript": "^5.9.3"
@@ -39,7 +40,7 @@
     }
   },
   "devDependencies": {
-    "@jive-sh/workflow-platform": "7.3.0",
+    "@jive-sh/workflow-platform": "8.0.0",
     "@types/bun": "^1.4.4",
     "convex": "1.52.0",
     "effect": "4.2.2",
@@ -47,7 +48,8 @@
     "workflow-platform-2": "npm:@jive-sh/workflow-platform@2.2.0",
     "workflow-platform-4": "npm:@jive-sh/workflow-platform@4.0.0",
     "workflow-platform-5": "npm:@jive-sh/workflow-platform@5.0.0",
-    "workflow-platform-7-2": "npm:@jive-sh/workflow-platform@7.2.0"
+    "workflow-platform-7-2": "npm:@jive-sh/workflow-platform@7.2.0",
+    "workflow-platform-7-3": "npm:@jive-sh/workflow-platform@7.3.0"
   },
   "jive": {
     "library": {
