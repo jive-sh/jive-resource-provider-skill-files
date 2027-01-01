@@ -4,6 +4,7 @@ import { Resources as Platform2 } from "workflow-platform-2";
 import { Resources as Platform4 } from "workflow-platform-4";
 import { Resources as Platform5 } from "workflow-platform-5";
 import { Resources as Platform72 } from "workflow-platform-7-2";
+import { Resources as Platform73 } from "workflow-platform-7-3";
 import { Effect, Option, Record, Result, Schema } from "effect";
 import { skillFilesClient } from "../client";
 
@@ -13,6 +14,7 @@ const older: Readonly<Record<string, object>> = {
   "4": Platform4.Resources,
   "5": Platform5.Resources,
   "7.2": Platform72.Resources,
+  "7.3": Platform73.Resources,
 };
 
 test("runs on the platform it says it does", () => {
